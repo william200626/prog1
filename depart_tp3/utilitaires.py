@@ -57,4 +57,4 @@ def afficher_separateur(caractere):
     Args:
         caractere (str): Le caractère répété LARGEUR fois.
     """
-    print(caractere * 100)
+    print(caractere * 45)
