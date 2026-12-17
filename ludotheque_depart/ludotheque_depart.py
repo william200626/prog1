@@ -242,4 +242,4 @@ while k == 0:
         with open(Path(__file__).parent / "ludotheque.json", "w", encoding="utf-8", newline="") as fichier:
             ecrivain = csv.writer(fichier)
             ecrivain.writerows(liste_jeux) 
-            print("Collection sauvegarder dans luudotheque.json. Bonne partie!")
+            print("Collection sauvegarder dans ludotheque.json. Bonne partie!")
