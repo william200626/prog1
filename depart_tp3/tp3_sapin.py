@@ -23,11 +23,11 @@ def charger_chanson(liste_notes):
                     if(valider_nombre(ligne[2]) == True):
                         liste_notes.append(ligne)
                     else:
-                        print(f"Ligne {liste_notes[ligne]}  ignorée : valeur non numérique (fort).")
+                        print(f"Ligne {ligne}  ignorée : valeur non numérique (fort).")
                 else:
-                    print(f"Ligne {liste_notes[ligne]} : ignorée : intensité invalide ({(valider_intensite(ligne[1]))})")
+                    print(f"Ligne {ligne} : ignorée : intensité invalide ({(valider_intensite(ligne[1]))})")
             else:
-                print(f"Ligne {liste_notes[ligne]} ignorée : note invalide ({(valider_notes(ligne[0]))})")
+                print(f"Ligne {ligne} ignorée : note invalide ({(valider_notes(ligne[0]))})")
 
     return liste_notes
 
@@ -58,7 +58,7 @@ def sauvegarder_chanson(liste_notes):
     return liste_notes
 
 
-def afficher_chanson(liste_notes, compter_note):
+def afficher_chanson(liste_notes):
     for i in range(len(liste_notes)):
         print(f" {i} | {liste_notes[i][0]:<4} | {FREQUENCES[liste_notes[i][0]] :>6} Hz | {liste_notes[i][1]:>7} % |  {liste_notes[i][2]} ms")
         temps = 0 
@@ -69,10 +69,11 @@ def afficher_chanson(liste_notes, compter_note):
     print(f"{len(liste_notes)} notes, {temps/1000} s")
     
     print("Répartition des notes")
-    print("")
+    print("---------------------")
     print("Note | Nombre")
-    print("")
+    print("---------------------")
     compter_note(liste_notes)
+    print("---------------------")
     
 
 
@@ -80,7 +81,18 @@ def compter_note(liste_notes):
     dictionnaire_notes = {}
 
     for i in range(len(liste_notes)):
-        dictionnaire_notes[liste_notes[i][0]  ]
+        note = liste_notes[i][0]
+
+        if note in dictionnaire_notes:
+            dictionnaire_notes[note] += 1
+        else:
+            dictionnaire_notes[note] = 1 
+        
+    for note in dictionnaire_notes:
+        print(f"{note:<4} | {dictionnaire_notes[note]:>3}")
+            
+        
+        
 
 
 def ajouter_note_fin(liste_notes):
@@ -251,8 +263,8 @@ while k == 0:
     elif choix == 7:
         recommncer_chanson(liste_notes)
     elif choix == 0:
-        k += 1
-#TODO      
+        k += 1     
+
 print("Joyeux Noël! 🎄")
 
 
