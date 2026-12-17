@@ -33,15 +33,9 @@ def main():
         reader = csv.reader(fichier)
         next(reader)
         for ligne in reader:
-            # dictionnaire_jeux[ligne[0]] = {
-            #     "Code": ligne[0],
-            #     "Titre": ligne[1],
-            #     "categorie": ligne[2],
-            #     "Joueurs": int(ligne[3]),
-            #     "Dispo": int(ligne[4])
-            # }
-            dictionnaire_jeux.append(ligne)
-    return dictionnaire_jeux
+
+            liste_jeux.append(ligne)
+    return liste_jeux
 
 
 # ---------------------------------------------------------------------------
@@ -170,40 +164,82 @@ def emprunter_jeu(jeux):
     pass  # À compléter
 
 
-# dictionnaire_jeux = {"Code": [], "Titre": [], "Catégorie": [], "Joueurs": [], "Dispo": []}
 
-dictionnaire_jeux = []
+liste_jeux = []
+exemplaire_dispo = 0
+exemplaire_total = 0
+k = 0
+stratégie = 0
+Ambiance = 0
+Coopératif = 0
 
 if __name__ == "__main__":
     main()
 
+# for i in range(len(liste_jeux)):
+#     if liste_jeux[i][2] == "Abstrait":
+#         liste_jeux.pop(i)
+#     if liste_jeux[i][3] == str:
+#         liste_jeux.pop(i)
 
-print("1. Jeux 2. Emprunter 3. Pour un groupe 4. Emprunt par catégorie 0. Quitter")
-choix = lire_entier("Votre choix : ",minimum=0,maximum=4)
-
-
-if choix == 1:
-    for i in range (len(dictinnaire_jeux)):
-        print(f"{dictionnaire_jeux[i][0]}{dictionnaire_jeux[i][1]}{dictionnaire_jeux[i][2]}{dictionnaire_jeux[i][3]}{dictionnaire_jeux[i][4]}{dictionnaire_jeux[i][5]}")
-
-    # print(dictionnaire_jeux[1])
-    # print(dictionnaire_jeux[2])
-    # print(dictionnaire_jeux[3])
-    # print(dictionnaire_jeux[4])
-    # print(dictionnaire_jeux[5])
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+while k == 0:
+    print("1. Jeux 2. Emprunter 3. Pour un groupe 4. Emprunt par catégorie 0. Quitter")
+    choix = lire_entier("Votre choix : ",minimum=0,maximum=4)
+    if choix == 1:
+        print("Code  Titre                     Catégorie  Joueurs  Dispo")
+        #afficher tableau
+        print("--------------------------------------------------------")
+        for i in range(len(liste_jeux)):
+            print(f"{liste_jeux[i][0]:<4}{liste_jeux[i][1]:<23}  {liste_jeux[i][2]:>12}        {liste_jeux[i][3]}{int(liste_jeux[i][4]) - int(liste_jeux[i][5]):>5}/{liste_jeux[i][4]}")
+        print("--------------------------------------------------------")
+        for i in range(len(liste_jeux)):
+            #nombre d'exemplaire disponible
+            exemplaire_total = exemplaire_total + int(liste_jeux[i][4])
+            exemplaire_dispo = exemplaire_dispo + int(liste_jeux[i][4]) - int(liste_jeux[i][5])
+        print(f"Exemplaire disponible : {exemplaire_dispo} sur {exemplaire_total}")
+        print("")
+    elif choix == 2:
+        #choix du jeux
+        valide = False
+        while not valide:
+            try:
+                jeu = lire_texte(message="Code du jeu : ")
+                for i in range(len(liste_jeux)):
+                    if jeu in liste_jeux[i][0]:
+                        valide = True
+                if not valide:   
+                    print("entre un code de jeux existant")
+            except ValueError:
+                print("erreur")
+        #nombre de jour de l'emprunt
+        nb_jours = lire_entier(f"Durée de l'emprunt en jours ( 1 à {DUREE_MAX_JOURS}) : ",minimum=1,maximum=DUREE_MAX_JOURS)
+        print(f"Emprunt : Codename pour {nb_jours} jour(s) = {nb_jours * TARIF_PAR_JOUR} $")
+        print("")
+    elif choix == 3:
+        #afficher quel jeux sont disponible
+        nb_joueurs = lire_texte(message="Nombre de joueurs (1 à 20) : ")
+        for i in range(len(liste_jeux)):
+            if nb_joueurs <= liste_jeux[i][3]:
+                if int(liste_jeux[i][4]) - int(liste_jeux[i][5]) > 0:
+                    print(f"{liste_jeux[i][0]} - {liste_jeux[i][1]} ({int(liste_jeux[i][4]) - int(liste_jeux[i][5])}/{liste_jeux[i][4]} disponibles)")
+        print("")
+    elif choix == 4:
+        #afficher genre de jeux
+        for i in range(len(liste_jeux)):
+            if liste_jeux[i][2] == "StratÃ©gie":
+                stratégie += 1
+            if liste_jeux[i][2] == "Ambiance":
+                Ambiance += 1
+            if liste_jeux[i][2] == "CoopÃ©ratif":
+                Coopératif += 1
+        print(f"stratégie      {stratégie}")
+        print(f"Ambiance       {Ambiance}")
+        print(f"Coopératif     {Coopératif}")
+ 
+    elif choix == 0:
+        #quitter
+        k += 1
+        with open(Path(__file__).parent / "ludotheque.json", "w", encoding="utf-8", newline="") as fichier:
+            ecrivain = csv.writer(fichier)
+            ecrivain.writerows(liste_jeux) 
+            print("Collection sauvegarder dans luudotheque.json. Bonne partie!")
